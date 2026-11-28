@@ -6,8 +6,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TestPageHeader } from "@/widgets/TestPageHeader";
 import { TestPageBanner } from "@/widgets/TestPageBanner";
 import { TestQuestionBox } from "@/widgets/TestQuestionBox";
-import { TestResultCard } from "@/features/TestResultCard";
-import { TestResultInfo } from "@/features/TestResultInfo";
+import { TestResultCard } from "@/widgets/TestResultCard";
+import { TestResultInfo } from "@/widgets/TestResultInfo";
 import { BtnResultShared } from "@/features/BtnResultShared";
 import { useQuestionMbtiStore } from "@/entities/question/mbti/store/useQuestionMbtiStore";
 import { API_CLIENT_GET_QUESTION_MBTI } from "@/entities/question/mbti/api/api.question.mbti";
@@ -351,7 +351,7 @@ describe("테스트 결과 보기와 공유", () => {
         );
     });
 
-    it("카카오 공유에 유형, 설명, 이미지, 현재 URL을 전달한다", async () => {
+    it("카카오 공유에 유형, 설명, 이미지, 현재 URL과 콜백 인자를 전달한다", async () => {
         const sendDefault = vi.fn();
         vi.stubGlobal("Kakao", { Share: { sendDefault } });
         const { user } = renderFlow("/result/estj?sub=social");
@@ -371,6 +371,10 @@ describe("테스트 결과 보기와 공유", () => {
                     mobileWebUrl: window.location.href,
                     webUrl: window.location.href,
                 },
+            },
+            serverCallbackArgs: {
+                shareRequestId: "test",
+                mbti: "estj",
             },
         });
         vi.unstubAllGlobals();

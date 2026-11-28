@@ -7,7 +7,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useIndexedDBHook } from '@/entities/result/hook/useIndexedDBHook';
 import { API_CLIENT_GET_RESULT_MBTI } from '@/entities/result/api/api.result';
-import { TestResultSetLatest } from '@/features/TestResultSetLatest';
+import { TestResultSetLatest } from '@/widgets/TestResultSetLatest';
 import IndexPageView from '@/views/IndexPageView';
 import { estj } from '../../server/data/mbti/estj';
 import { extraversion } from '../../server/data/subPropensity/extraversion';

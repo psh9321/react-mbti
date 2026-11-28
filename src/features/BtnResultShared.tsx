@@ -4,15 +4,9 @@ import { Share2 } from "lucide-react";
 
 import { useResultHook } from "@/entities/result/hook/useResultHook";
 
-import { useSocketHook } from "@/app/hooks/useSocketHook";
-
-
-
 export const BtnResultShared = () => {
 
     const { type, subTitle } = useResultHook();
-
-    const { Connect } = useSocketHook();
 
     function OnClickShareKaKaoCallback() {
         if (!type) return;
