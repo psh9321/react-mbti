@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 
 import { House, RefreshCw } from "lucide-react"
 
-import { TestResultCard } from "@/features/TestResultCard";
+import { TestResultCard } from "@/widgets/TestResultCard";
 import { BtnResultShared } from "@/features/BtnResultShared";
-import { ResultPageLoadingView } from "@/features/ResultPageLoadingView";
-import { TestResultInfo } from "@/features/TestResultInfo";
+import { ResultPageLoadingView } from "@/widgets/ResultPageLoadingView";
+import { TestResultInfo } from "@/widgets/TestResultInfo";
 
 import { KakaoInitializer } from "@/script/KakaoInitializer";
-import { TestResultSetLatest } from "@/features/TestResultSetLatest";
+import { TestResultSetLatest } from "@/widgets/TestResultSetLatest";
+import { BtnResultCardDown } from "@/features/BtnResultCardDown";
 
 export const ResultPageView = () => {
 
@@ -21,9 +22,12 @@ export const ResultPageView = () => {
             
             <h1 className="sr-only">테스트 결과 페이지</h1>
 
-            <header className="sticky top-0 flex justify-between items-center h-[56px] mb-[10px] bg-[#FDF8E6] z-[2] [@media(max-width:1100px)]:px-[20px]">
-                <Link to={"/"}><House size={26} className="stroke-color-main"/></Link>
-                <Link to={"/test"} className="inline-flex items-center gap-[5px] p-[5px_10px] text-[1rem] bg-[#FDF9EF] border border-color-sub rounded-[20px]"><RefreshCw size={20} />다시 테스트 하기</Link>
+            <header className="sticky top-0 flex justify-between items-center h-[56px] mb-[10px] bg-[#FDF8E6] z-[2] max-[1100px]:px-[20px]">
+                <Link to={"/"}><House className="max-[499px]:size-[20px] size-[26px] stroke-color-main"/></Link>
+                <div className="flex items-center gap-[10px] max-[499px]:text-[0.7rem] max-[499px]:[&_svg]:size-[14px] [&_svg]:size-[18px]">
+                    <BtnResultCardDown/>
+                    <Link to={"/test"} className="inline-flex items-center gap-[5px] p-[5px_10px] bg-[#FDF9EF] border border-color-sub rounded-[20px]"><RefreshCw />다시 테스트 하기</Link>
+                </div>
             </header>
         
             <main className="[@media(max-width:1100px)]:px-[20px] [@media(min-width:1100px)]:flex">

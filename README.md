@@ -1,29 +1,6 @@
 # MBTI + 성격 하위 유형 검사 
 https://mbti.psh9321.cloud/
 
-## 클라이언트 테스트
-
-테스트는 루트의 `test/src`에 있습니다. Vitest와 React Testing Library로 실제 컴포넌트와 훅을 검증하며, API 응답과 카카오 SDK는 모킹합니다.
-
-```sh
-pnpm test:client # 클라이언트 테스트 실행
-pnpm test       # 전체 테스트 실행
-pnpm test:watch # 변경 시 자동 실행
-```
-
-문항 조회 및 요청 실패, MBTI·하위유형 답변 선택과 변경, 미응답 이동 차단, 챕터 이동과 답변 유지, MBTI 계산 및 하위유형 전환, 결과 조회와 카카오 공유 요청을 검증합니다. 실제 서버 연결과 카카오 공유 창은 검증 범위에 포함되지 않습니다.
-
-## 서버 API 테스트
-
-테스트는 `test/server`에 있으며, 파일명은 `QuestionApi.test.ts`처럼 PascalCase + camelCase 조합을 사용합니다. Hono 라우터에 직접 요청을 보내 실제 데이터와 JSON 응답을 검증합니다.
-
-```sh
-pnpm test:server # 서버 API 테스트 실행
-pnpm test        # 클라이언트 + 서버 전체 테스트 실행
-```
-
-MBTI 지표별 15개 문항과 초기 답변 상태, 16개 MBTI 유형별 외향·내향 하위 문항, 유형별 결과, 하위 유형 쿼리의 선택·중복·잘못된 값 처리를 검증합니다. 테스트 실행 중 서버 포트를 열지 않습니다.
-
 ## 주요 기술 스택
  - React + Vite 
  - TypeScript
@@ -72,3 +49,26 @@ MBTI 지표별 15개 문항과 초기 답변 상태, 16개 MBTI 유형별 외향
 ### 테스트 항목
  - src : MBTI 테스트 문항, 하위 유형 테스트 문항 API 테스트, 테스트 문항 불러오기 및 체크, 테스트 챕터 이동, 결과보기 및 공유 테스트
  - server : MBTI 테스트 문항, 하위 유형 테스트 문항 API 테스트, 테스트 결과 API 테스트
+
+### 클라이언트 테스트
+
+테스트는 루트의 `test/src`에 있습니다. Vitest와 React Testing Library로 실제 컴포넌트와 훅을 검증하며, API 응답과 카카오 SDK는 모킹합니다.
+
+```sh
+pnpm test:client # 클라이언트 테스트 실행
+pnpm test       # 전체 테스트 실행
+pnpm test:watch # 변경 시 자동 실행
+```
+
+문항 조회 및 요청 실패, MBTI·하위유형 답변 선택과 변경, 미응답 이동 차단, 챕터 이동과 답변 유지, MBTI 계산 및 하위유형 전환, 결과 조회와 카카오 공유 요청을 검증합니다. 실제 서버 연결과 카카오 공유 창은 검증 범위에 포함되지 않습니다.
+
+### 서버 API 테스트
+
+테스트는 `test/server`에 있으며, 파일명은 `QuestionApi.test.ts`처럼 PascalCase + camelCase 조합을 사용합니다. Hono 라우터에 직접 요청을 보내 실제 데이터와 JSON 응답을 검증합니다.
+
+```sh
+pnpm test:server # 서버 API 테스트 실행
+pnpm test        # 클라이언트 + 서버 전체 테스트 실행
+```
+
+MBTI 지표별 15개 문항과 초기 답변 상태, 16개 MBTI 유형별 외향·내향 하위 문항, 유형별 결과, 하위 유형 쿼리의 선택·중복·잘못된 값 처리를 검증합니다. 테스트 실행 중 서버 포트를 열지 않습니다.

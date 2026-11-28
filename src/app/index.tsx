@@ -4,8 +4,6 @@ import "./css/globals.css"
 
 import AppRouter from './AppRouter'
 
-const App = () => {
-    return <RouterProvider router={AppRouter} />
-}
+const App = () => <RouterProvider router={AppRouter} />
 
 export default App
