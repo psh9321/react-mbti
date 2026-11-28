@@ -13,22 +13,30 @@ export const BtnResultCardDown = () => {
 
     async function OnClickCardDownCallback() {
         
-        if(!cardRef) return
+        if (!cardRef) return;
 
-        const url = await toPng(cardRef, {
-            pixelRatio : 2,
-            cacheBust : true,
+        const dataUrl = await toPng(cardRef, {
+            pixelRatio: 2,
+            cacheBust: false,
             style: {
                 margin: "0",
                 boxShadow: "none"
             }
         });
 
+        const blob = await fetch(dataUrl).then(res => res.blob());
+        const url = URL.createObjectURL(blob);
+
         const link = document.createElement("a");
 
         link.download = `${type?.toString()}-${subTitle}.png`;
         link.href = url;
+
+        document.body.appendChild(link);
         link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
     }
 
     return (
